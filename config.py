@@ -30,8 +30,10 @@ class ProductionConfig(Config):
     # Production API key should be set via environment variable
     NVE_API_KEY = os.environ.get('NVE_API_KEY')
     
-    if not NVE_API_KEY:
-        raise ValueError("NVE_API_KEY environment variable must be set in production")
+    @classmethod
+    def init_app(cls, app):
+        if not cls.NVE_API_KEY:
+            raise ValueError("NVE_API_KEY environment variable must be set in production")
 
 config = {
     'development': DevelopmentConfig,
